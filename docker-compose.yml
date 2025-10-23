@@ -1,0 +1,40 @@
+services:
+  mariadb:
+    image: mariadb:10.8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: compagnie
+    ports:
+      - "3306:3306"
+
+  backend:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mariadb
+
+  frontend:
+    build: ./src/main/webapp/reactjs
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  prometheus:
+    image: prom/prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+
+  grafana:
+    image: grafana/grafana
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - prometheus
