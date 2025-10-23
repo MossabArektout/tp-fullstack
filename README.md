@@ -42,6 +42,26 @@ Grafana: http://localhost:3001
   docker-compose down
 ```
 
+### 🔧 Frontend Location
+The React frontend is located in: src/main/webapp/reactjs/
+
+Frontend Structure:
+```bash
+src/main/webapp/reactjs/
+├── public/
+├── src/
+│   ├── Components/
+│   │   ├── NavigationBar.js
+│   │   ├── Bienvenue.js
+│   │   ├── Voiture.js
+│   │   ├── VoitureListe.js
+│   │   └── MyToast.js
+│   ├── App.js
+│   └── index.js
+├── package.json
+└── Dockerfile
+```
+
 ### 📊 Features
 ✅ Add new cars
 
